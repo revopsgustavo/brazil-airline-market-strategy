@@ -1,0 +1,29 @@
+OK cobertura, anos, contas, fronteiras, inversões e previsão
+OK calendário, exclusão de Maceió, ocupação e migração
+malha.pdf 11 páginas renderizadas
+resumo.pdf 1 páginas renderizadas
+Links locais OK
+OK inventário e agregação, incluindo PDF, apresentação, planilhas e OCR
+OK 55 fatores, posto 16 com base conhecida, 39 graus livres
+ops simulação
+ops simulação
+ops simulação
+OK adulteração, interrupção e infinito
+OK teto inteiro e decisão
+dados/cobertura.parquet: OK
+dados/dca.parquet: OK
+dados/economia.parquet: OK
+dados/forecast.parquet: OK
+dados/jan_nov.parquet: OK
+dados/mensal.parquet: OK
+dados/reais_jan_nov.parquet: OK
+dados/sentidos.parquet: OK
+dados/triagem.parquet: OK
+dados/trimestre.parquet: OK
+dados/vendas.parquet: OK
+malha.pdf: OK
+malha.pptx: OK
+resumo.pdf: OK
+dashboard.png: OK
+manifest.json: OK
+insumos.sha256: OK
