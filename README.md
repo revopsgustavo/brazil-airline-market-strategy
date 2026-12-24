@@ -17,6 +17,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 sha256sum -c provas/arquivos.sha256
+chmod +x run.sh
 ./run.sh compacto
 ./run.sh painel
 ```
