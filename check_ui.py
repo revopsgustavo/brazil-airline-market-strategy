@@ -1,0 +1,22 @@
+from playwright.sync_api import sync_playwright
+import os
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path=os.getenv('CHROME'),args=['--no-sandbox'])
+ s=b.new_page(viewport={'width':1380,'height':1630})
+ s.goto('http://localhost:'+os.getenv('STREAMLIT_SERVER_PORT','8501'))
+ s.get_by_text('R$ 1.005.338',exact=True).first.wait_for()
+ s.wait_for_timeout(4000)
+ assert not s.locator('[data-testid=stException]').count()
+ s.screenshot(path='dashboard.png',full_page=True)
+ s.get_by_role('tab',name='Simulador').click()
+ s.get_by_text('R$ 25.456',exact=True).first.wait_for()
+ assert '25.456,64' in s.locator('body').inner_text()
+ s.get_by_role('slider').first.press('ArrowRight')
+ s.get_by_text('R$ 25.927',exact=True).first.wait_for()
+ s.get_by_role('tab',name='Previsão mensal').click()
+ s.get_by_role("tab",name="Mercados").click()
+ s.locator("[data-testid=stMultiSelect]").first.locator("input").focus()
+ for _ in range(3):s.keyboard.press("Backspace");s.wait_for_timeout(400)
+ s.get_by_text("Selecione ao menos um aeroporto para comparar mercados.").wait_for(timeout=5000)
+ assert not s.locator("[data-testid=stException]").count()
+ b.close()
